@@ -428,3 +428,9 @@ TEST(timelib_diff, test_time_fall_type2_stsec_type2_dtsec)
 	test_parse("America/New_York", "2010-11-07 01:00:00 EST", "2010-11-07 01:59:59 EDT");
 	CHECKDIFF(0, 0, 0, 0, 0, 1, 0);
 }
+
+TEST(timelib_diff, test_hours_kept_before_fall_back)
+{
+	test_parse("America/New_York", "2021-11-01 12:00:00", "2021-11-07 01:30:00");
+	CHECKDIFF(0, 0, 5, 13, 30, 0, 0);
+}
